@@ -27,17 +27,23 @@ jobs:
             git zip unzip build-essential \
             python3-pip python3-venv \
             autoconf libtool pkg-config \
-            zlib1g-dev libffi-dev libssl-dev \
-            cmake libltdl-dev libncurses-dev
+            zlib1g-dev libffi-dev libssl-dev cmake
 
-      - name: Setup Buildozer
+      - name: Setup Python Environment
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip setuptools wheel
-          .venv/bin/pip install "Cython==0.29.37" buildozer
+          .venv/bin/python -m pip install --upgrade pip setuptools wheel
+          .venv/bin/python -m pip install "Cython==0.29.37" buildozer
+          echo "$PWD/.venv/bin" >> $GITHUB_PATH
+
+      - name: Check Cython
+        run: |
+          which cython
+          cython --version
 
       - name: Build APK
-        run: .venv/bin/buildozer -v android debug
+        run: |
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
