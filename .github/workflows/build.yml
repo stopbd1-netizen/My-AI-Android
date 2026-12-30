@@ -1,3 +1,4 @@
+
 name: Build My AI APK
 
 on:
@@ -36,7 +37,7 @@ jobs:
           .venv/bin/python -m pip install "Cython==0.29.37" buildozer
           echo "$PWD/.venv/bin" >> $GITHUB_PATH
 
-      - name: Check Cython
+      - name: Verify Cython
         run: |
           which cython
           cython --version
@@ -50,4 +51,5 @@ jobs:
         with:
           name: My-AI-APK
           path: bin/*.apk
-          if-no-files-found: error
+          if-no-files-fou
+          nd: error
